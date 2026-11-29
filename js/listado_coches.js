@@ -31,48 +31,56 @@ function crear_tabla_coches(coches) {
     const lista = document.getElementById("tabla_todos_los_coches");
     lista.innerHTML = "";
 
+    const filtro = document.getElementById("tipo_coche");
+    const valor_filtro = filtro.value;
+
     coches.forEach(function(coche) {
-        const fila = lista.insertRow();
-
-        const posiciones =[coche.name, coche.price + " €", coche.km + " km", coche.description, coche.category, coche.state]
-
-        posiciones.forEach(function(valor) {
-            fila.insertCell().textContent = valor;
-        });
-
-        const celdaImagen = fila.insertCell();
-
-        if (coche.image) {
-            const img = document.createElement("img");
-            img.src = coche.image;
-            img.alt = "Imagen de " + coche.name;
-            img.className = "imagen-coche";
-            celdaImagen.appendChild(img);
-        }
-
-        if (coche.state == "En venta") {
-            const celdaBoton = fila.insertCell();
-            const boton = document.createElement("button");
-            boton.className = "boton-carrito";
-            boton.textContent = "Añadir al carrito";
-            boton.type = "button";
-            boton.className = "boton-carrito";
-
-            boton.onclick = function() {
-                carrito(coche);
-            };
-
-            celdaBoton.appendChild(boton);
-        }
+        if (filtro == coche.category) {}
 
         else {
-            const celdaBoton = fila.insertCell();
-            const div = document.createElement("div");
-            div.className = "boton-carrito";
-            div.textContent = "No se puede comprar";
+            const fila = lista.insertRow();
 
-            celdaBoton.appendChild(div);
+            const posiciones =[coche.name, coche.price + " €", coche.km + " km", coche.description, coche.category, coche.state]
+
+            posiciones.forEach(function(valor) {
+                fila.insertCell().textContent = valor;
+            });
+
+            const celdaImagen = fila.insertCell();
+
+            if (coche.image) {
+                const img = document.createElement("img");
+                img.src = coche.image;
+                img.alt = "Imagen de " + coche.name;
+                img.className = "imagen-coche";
+                celdaImagen.appendChild(img);
+            }
+
+            if (coche.state == "En venta") {
+                const celdaBoton = fila.insertCell();
+                const boton = document.createElement("button");
+                boton.className = "boton-carrito";
+                boton.textContent = "Añadir al carrito";
+                boton.type = "button";
+                boton.className = "boton-carrito";
+
+                boton.onclick = function() {
+                    carrito(coche);
+                };
+
+                celdaBoton.appendChild(boton);
+            }
+
+            else {
+                const celdaBoton = fila.insertCell();
+                const div = document.createElement("div");
+                div.className = "boton-carrito";
+                div.textContent = "No se puede comprar";
+
+                celdaBoton.appendChild(div);
+            }
         }
+        
     });
 }
 

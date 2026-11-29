@@ -20,12 +20,12 @@ function registrarse(nombre, email, password, latitud, longitud) {
         .then(response => response.json())
         .then(data => {
             console.log("Registro completo, Respuesta del post: ", data);
+            iniciar_sesion(email, password)
+            window.location.href = "coches.html";
         })
         .catch(error => {
             console.error("Error al registarse: ", error);
         });
-
-        iniciar_sesion(email, password)
 }
 
 function iniciar_sesion(email, password) {
@@ -52,6 +52,7 @@ function iniciar_sesion(email, password) {
             localStorage.setItem("email", email);
 
             console.log("Token guardado: ", localStorage.getItem("token"));
+            window.location.href = "coches.html";
         })
         .catch(error => {
             console.error("Error al iniciar sesión: ", error);
