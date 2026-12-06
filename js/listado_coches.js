@@ -1,6 +1,47 @@
-let todos_los_coches = []
-
 async function recibir_coches() {
+
+    await comprobar_cambios();
+
+    // Comprobar cambios cada 3 segundos
+    setInterval(comprobar_cambios, 3000);
+}
+
+let todos_los_coches = [];
+let ultima_version = "";
+
+async function comprobar_cambios() {
+
+    try {
+
+        const token = localStorage.getItem("token");
+
+        const respuesta = await fetch("https://practicaprogramacionweb.duckdns.org/cars", {
+            headers: { Authorization: "Bearer " + token }
+        });
+
+        if (!respuesta.ok) return;
+
+        const coches = await respuesta.json();
+
+        // Comprobar si han cambiado los datos
+        const nueva_version = JSON.stringify(coches);
+
+        if (nueva_version !== ultima_version) {
+
+            ultima_version = nueva_version;
+            todos_los_coches = coches;
+
+            crear_tabla_coches(coches);
+
+            console.log("Base de datos actualizada");
+        }
+
+    } catch (error) {
+        console.error("Error comprobando cambios:", error);
+    }
+}
+
+/*async function recibir_coches() {
     try {
 
         const token = localStorage.getItem("token");
@@ -24,7 +65,7 @@ async function recibir_coches() {
     catch (error) {
         console.error("Error:", error);
     }
-}
+}*/
 
 function crear_tabla_coches(coches) {
 
@@ -55,8 +96,18 @@ function crear_tabla_coches(coches) {
                 img.className = "imagen-coche";
                 celdaImagen.appendChild(img);
             }
+            
+            coches_en_carrito = JSON.parse(localStorage.getItem("carrito"))
 
-            if (coche.state == "En venta") {
+            if (coches_en_carrito.some(item => item._id === coche._id)) {
+                const celdaBoton = fila.insertCell();
+                const div = document.createElement("div");
+                div.className = "boton-carrito";
+                div.textContent = "coche ya en el carrito";
+                celdaBoton.appendChild(div);
+            }
+
+            else if (coche.state == "En venta") {
                 const celdaBoton = fila.insertCell();
                 const boton = document.createElement("button");
                 boton.className = "boton-carrito";
@@ -70,8 +121,7 @@ function crear_tabla_coches(coches) {
 
                 celdaBoton.appendChild(boton);
             }
-
-            else {
+            else if (coche.state == "Comprado") {
                 const celdaBoton = fila.insertCell();
                 const div = document.createElement("div");
                 div.className = "boton-carrito";
@@ -80,7 +130,6 @@ function crear_tabla_coches(coches) {
                 celdaBoton.appendChild(div);
             }
         }
-        
     });
 }
 

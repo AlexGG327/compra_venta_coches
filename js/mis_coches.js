@@ -82,6 +82,7 @@ async function eliminar_coche(id_coche){
     .catch(error => {
         console.error(error);
     });
+    crear_tabla_mis_coches();
 }
 
 function modificar_coche(coche) {
@@ -123,6 +124,7 @@ function enviar_modificacion_coche() {
         },
         body: JSON_coche_modificado
     })
+
     .then(response => {
         if (!response.ok) {
             throw new Error("Error al modificar el coche");
@@ -132,8 +134,10 @@ function enviar_modificacion_coche() {
     .then(data => {
         console.log(data);
         crear_tabla_mis_coches();
+        window.location.href = "mis_coches.html";
     })
     .catch(error => {
         console.error(error);
     });
+    
 }

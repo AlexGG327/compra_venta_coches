@@ -24,9 +24,9 @@ async function agregar_coches(modelo, precio, km, descripcion, categoria, imagen
     .then(response => response.json())
     .then(data => {
         console.log(data);
+        window.location.href = "mis_coches.html";
     })
     .catch(error => {
         console.error(error);
     });
-
 }
