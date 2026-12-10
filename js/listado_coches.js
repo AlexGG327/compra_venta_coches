@@ -2,7 +2,6 @@ async function recibir_coches() {
 
     await comprobar_cambios();
 
-    // Comprobar cambios cada 3 segundos
     setInterval(comprobar_cambios, 3000);
 }
 
@@ -21,7 +20,6 @@ async function comprobar_cambios() {
 
         const coches = await respuesta.json();
 
-        // Comprobar si han cambiado los datos
         const nueva_version = JSON.stringify(coches);
 
         if (nueva_version !== ultima_version) {
@@ -82,7 +80,7 @@ function crear_tabla_coches(coches) {
             const celdaBoton = fila.insertCell();
             const div = document.createElement("div");
             div.className = "boton-carrito";
-            div.textContent = "coche ya en el carrito";
+            div.textContent = "Coche en el carrito";
             celdaBoton.appendChild(div);
         }
 
@@ -152,6 +150,7 @@ function carrito(coche) {
     localStorage.setItem("carrito", JSON.stringify(coches_carrito));
 
     alert("Coche añadido al carrito");
+    ordenar();
 }
 
 let datatable;

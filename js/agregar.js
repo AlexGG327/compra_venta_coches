@@ -1,4 +1,4 @@
-async function agregar_coches(modelo, precio, km, descripcion, categoria, imagen){
+async function agregar_coches(modelo, precio, km, descripcion, categoria, imagen) {
     const token = localStorage.getItem("token");
     const email = localStorage.getItem("email");
     const info_nuevo_coche = {

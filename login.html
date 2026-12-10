@@ -14,7 +14,7 @@
 <body class="bg-secondary">
 <script src="js/auth.js"></script>
 
-<h2>Iniciar Sesión</h2>
+<h1>Iniciar Sesión</h1>
     <form id ="login" class="bg-dark text-white was-validated">
     <div>
         <label for="email" class="form-label">Email:</label>
@@ -24,9 +24,10 @@
         <label for="contraseña" class="form-label">Contraseña</label>
         <input type="password" class="form-control" id="contraseña" placeholder="Introduzca su contraseña" required>
     </div>
-    <button class="boton" class="btn btn-primary" type="button" onclick="iniciar_sesion(correo_electronico.value, contraseña.value)">Enviar</button>
+
+    <button type="button" onclick="iniciar_sesion(correo_electronico.value, contraseña.value)">Enviar</button>
+    <a href="register.html"><button type="button">¿No tiene cuenta?</button></a>
     
-    <a href="register.html"><button class="boton" class="btn btn-primary" type="button">¿No tiene cuenta?</button></a>
     </form>
 
 </body>

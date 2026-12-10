@@ -12,24 +12,6 @@
         href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
     <link rel="stylesheet" href="css/estilos.css">
 
-    <style>
-        table {
-        font-family: arial, sans-serif;
-        border-collapse: collapse;
-        width: 100%;
-        }
-
-        td, th {
-        border: 1px solid #dddddd;
-        text-align: left;
-        padding: 8px;
-        }
-
-        tr:nth-child(even) {
-        background-color: #dddddd;
-        }
-    </style>
-
 </head>
 
 <body onload="crear_tabla_mis_coches()" class="bg-secondary">
@@ -41,8 +23,6 @@
 
 <div id="navbar"></div>
 
-<br><br><br><br>
-
 <h1>Mis coches.</h1>
 
 <button onclick="crear_tabla_mis_coches()">Cargar coches</button>
@@ -53,14 +33,14 @@
     <thead>
         <tr>
             <th>Modelo</th>
-            <th>Precio</th>
+            <th>Precio (€)</th>
             <th>Kilómetros</th>
             <th>Descripción</th>
-            <th>Categoria</th> <!---Nuevo, Km 0, Segunda mano-->
+            <th>Categoria</th>
             <th>Estado de compra</th>
             <th>Foto</th>
             <th>Modificar</th>
-            <th>eliminar</th>
+            <th>Eliminar</th>
         </tr>
     </thead>
     <tbody id="tabla_mis_coches"></tbody>

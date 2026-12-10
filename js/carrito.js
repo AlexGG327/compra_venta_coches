@@ -58,7 +58,7 @@ function eliminar_carrito(indice) {
 
     tabla_carrito();
 }
-function comprar(){
+function comprar() {
     try {
         const token = localStorage.getItem("token");
 

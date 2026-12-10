@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Alejandro Guadalupe">
-    <title>Mis coches en venta</title>
-    <meta name="description" content="Lista de coches en venta del usuario.">
+    <title>Página principal</title>
+    <meta name="description" content="Página principal.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet"
@@ -13,18 +13,36 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
+<body class="bg-light">
 
 <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js"></script>
 
 <script src="js/navbar.js"></script>
 
+<div>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="coches.html">
+            <img class="logo"src="https://media.tenor.com/8dTA0WCA99AAAAAM/cats-cat.gif"alt="Logo"></a>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto">
 
-<div id="navbar"></div>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="login.html">Iniciar Sesión</a>
+                </li>
 
-<br><br><br><br>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="register.html">Registrarse</a>
+                </li>
 
-<h1>Bienvenido a Compra-Venta de Coches</h1>
+            </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+</div>
+
+<h1 class="text-body">Bienvenido a Compra-Venta de Coches</h1>
 
 </body>
 </html>
