@@ -11,23 +11,22 @@
     <link rel="stylesheet" href="css/login.css">
 </head>
 
-<body>
+<body class="bg-secondary">
 <script src="js/auth.js"></script>
 
 <h2>Iniciar Sesión</h2>
-
-    <form id ="login">
-    <label for="email">Email</label>
-    <br>
-    <input type="email" id ="correo_electronico" placeholder="introduzca el email" required>
-    <br>
-    <label for="contraseña">Contraseña</label>
-    <br>
-    <input type="password" id="contraseña" placeholder="introduzca la contraseña" required>
-    <br>
-    <button class="boton" type="button" onclick="iniciar_sesion(correo_electronico.value, contraseña.value)">Enviar</button>
-    <br>
-    <a href="register.html"><button class="boton" type="button">Registrarse</button></a>
+    <form id ="login" class="bg-dark text-white was-validated">
+    <div>
+        <label for="email" class="form-label">Email:</label>
+        <input type="email" class="form-control" id ="correo_electronico" placeholder="Introduzca su correo electrónico" required>
+    </div>
+    <div>
+        <label for="contraseña" class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="contraseña" placeholder="Introduzca su contraseña" required>
+    </div>
+    <button class="boton" class="btn btn-primary" type="button" onclick="iniciar_sesion(correo_electronico.value, contraseña.value)">Enviar</button>
+    
+    <a href="register.html"><button class="boton" class="btn btn-primary" type="button">¿No tiene cuenta?</button></a>
     </form>
 
 </body>

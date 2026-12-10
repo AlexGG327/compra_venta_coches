@@ -91,6 +91,17 @@ function modificar_coche(coche) {
     window.location.href = "editar.html";
 }
 
+function placeholder() {
+    const coche = JSON.parse(localStorage.getItem("coche_editar"));
+
+    document.getElementById("modelo").value = coche.name;
+    document.getElementById("precio").value = coche.price;
+    document.getElementById("km").value = coche.km;
+    document.getElementById("descripcion").value = coche.description;
+    document.getElementById("categoria").value = coche.category;
+    document.getElementById("imagen").value = coche.image;
+}
+
 function enviar_modificacion_coche() {
     const token = localStorage.getItem("token");
     const coche = JSON.parse(localStorage.getItem("coche_editar"));

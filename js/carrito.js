@@ -80,6 +80,7 @@ function comprar(){
         .then(response => response.json())
         .then(data => {
             console.log(data);
+            eliminar_carrito(indice);
         })
         .catch(error => {
             console.error(error);

@@ -1,4 +1,9 @@
-function registrarse(nombre, email, password, latitud, longitud) {
+function registrarse(nombre, email, password, password2, latitud, longitud) {
+    if (password !== password2 && password.length < 6) {
+        alert("Contraseñas distintas o menores de 6 letras.");
+        return;
+    }
+
     const info_usuario_registrarse = {
         "username": String(nombre),
         "email": String(email),
@@ -17,11 +22,16 @@ function registrarse(nombre, email, password, latitud, longitud) {
         },
         body: JSON_info_usuario
     })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                alert("Registro no válido comprueba los datos");
+                throw new Error("Registro no válido comprueba los datos.")
+            }
+            return response.json();
+        })
         .then(data => {
             console.log("Registro completo, Respuesta del post: ", data);
-            iniciar_sesion(email, password)
-            window.location.href = "coches.html";
+            iniciar_sesion(email, password);
         })
         .catch(error => {
             console.error("Error al registarse: ", error);
@@ -44,7 +54,13 @@ function iniciar_sesion(email, password) {
         },
         body: JSON_info_usuario
     })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                alert("Email o contraseña no válidos.");
+                throw new Error("Email o contraseña no válidos.")
+            }
+            return response.json();
+        })
         .then(data => {
             console.log("Respuesta del post: ", data);
 
@@ -52,6 +68,7 @@ function iniciar_sesion(email, password) {
             localStorage.setItem("email", email);
 
             console.log("Token guardado: ", localStorage.getItem("token"));
+            alert("Inicio de sesión correcto.");
             window.location.href = "coches.html";
         })
         .catch(error => {

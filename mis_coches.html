@@ -12,27 +12,27 @@
         href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
     <link rel="stylesheet" href="css/estilos.css">
 
-        <style>
-    table {
-    font-family: arial, sans-serif;
-    border-collapse: collapse;
-    width: 100%;
-    }
+    <style>
+        table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+        }
 
-    td, th {
-    border: 1px solid #dddddd;
-    text-align: left;
-    padding: 8px;
-    }
+        td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+        }
 
-    tr:nth-child(even) {
-    background-color: #dddddd;
-    }
+        tr:nth-child(even) {
+        background-color: #dddddd;
+        }
     </style>
 
 </head>
 
-<body onload="crear_tabla_mis_coches()">
+<body onload="crear_tabla_mis_coches()" class="bg-secondary">
 
 <script src="js/mis_coches.js"></script>
 <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js"></script>
@@ -49,7 +49,7 @@
 
 <a href="agregar.html"><button type="button">Agregar coche</button></a>
 
-<table>
+<table class="table table-dark table-striped table-borderless table-responsive">
     <thead>
         <tr>
             <th>Modelo</th>
@@ -57,7 +57,7 @@
             <th>Kilómetros</th>
             <th>Descripción</th>
             <th>Categoria</th> <!---Nuevo, Km 0, Segunda mano-->
-            <th>Estado de compra</th> <!---Comprado o Disponible-->
+            <th>Estado de compra</th>
             <th>Foto</th>
             <th>Modificar</th>
             <th>eliminar</th>

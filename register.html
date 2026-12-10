@@ -12,37 +12,42 @@
     <link rel="stylesheet" href="css/login.css">
 </head>
 
-<body>
+<body class="bg-secondary">
 <script src="js/auth.js"></script>
 
 <h2>Registrarse</h2>
-    <form id ="registro">
-    <label for="usuario">Usuario</label>
-    <br>
-    <input type="text" id ="nombre" placeholder="introduzca un usuario" required>
-    <br> 
-    <label for="email">Email</label>
-    <br>
-    <input type="email" id ="correo_electronico" placeholder="introduzca el email" required>
-    <br>
-    <label for="lat">latitud</label>
-    <br>
-    <input type="number" id="latitud" placeholder="introduzca la latitud" required>
-    <br>
-    <label for="alt">altitud</label>
-    <br>
-    <input type="number" id="longitud" placeholder="introduzca la altitud" required>
-    <br>
-    <label for="contraseña">Contraseña</label>
-    <br>
-    <input type="password" id="contraseña1" placeholder="introduzca la contraseña" required>
-    <br>
-    <label for="contraseña">confirmacion de Contraseña</label>
-    <br>
-    <input type="password" id="contraseña2" placeholder="introfuzca la contraseña" required>
-    <br>
-    <button class="boton" type="button" onclick="registrarse(nombre.value, correo_electronico.value, contraseña1.value, latitud.value, longitud.value)">Enviar</button>
-    
+    <form id ="registro" class="bg-dark text-white was-validated">
+    <div>
+        <label for="usuario" class="form-label">Usuario:</label>
+        <input type="text" class="form-control" id ="nombre" placeholder="Introduzca un usuario" required>
+    </div>
+
+    <div>
+        <label for="email" class="form-label">Correo electrónico:</label>
+        <input type="email" class="form-control" id ="correo_electronico" placeholder="Introduzca su correo electrónico" required>
+    </div>
+
+    <div>
+        <label for="lat" class="form-label">Latitud:</label>
+        <input type="number" class="form-control" id="latitud" placeholder="Introduzca la latitud" required>
+    </div>
+
+    <div>
+        <label for="alt" class="form-label">Altitud:</label>
+        <input type="number" class="form-control" id="longitud" placeholder="Introduzca la altitud" required>
+    </div>
+
+    <div>
+        <label for="contraseña" class="form-label">Contraseña:</label>
+        <input type="password" class="form-control" id="contraseña1" placeholder="Introduzca una contraseña" required>
+    </div>
+
+    <div>
+        <label for="contraseña" class="form-label">Confirmación de contraseña:</label>
+        <input type="password" class="form-control" id="contraseña2" placeholder="Repita la contraseña" required>
+    </div>
+
+    <button class="boton" type="button" onclick="registrarse(nombre.value, correo_electronico.value, contraseña1.value, contraseña2.value, latitud.value, longitud.value)">Enviar</button>
     <a href="login.html"><button class="boton" type="button">¿Tienes cuenta?</button></a>
 
     </form>

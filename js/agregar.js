@@ -21,9 +21,16 @@ async function agregar_coches(modelo, precio, km, descripcion, categoria, imagen
             "Content-Type": "application/json"        },
         body: JSON_info_nuevo_coche
     })
-    .then(response => response.json())
+    .then(response => {
+        if (!response.ok) {
+            alert("Eror al subir el coche.");
+            throw new Error("Eror al subir el coche.");
+        }
+        return response.json();
+    })
     .then(data => {
         console.log(data);
+        alert("Coche subido correctamente.");
         window.location.href = "mis_coches.html";
     })
     .catch(error => {

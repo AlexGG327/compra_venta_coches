@@ -13,48 +13,54 @@
 
 </head>
 
-<body>
+<body class="bg-secondary">
 
 <script src="js/navbar.js"></script>
 <script src="js/agregar.js"></script>
 
 <div id="navbar"></div>
 
+<br><br><br>
+
 <h1>Agregar coche.</h1>
 
-    <form id="agregar_coche">
+    <form id="agregar_coche" class="bg-dark text-white was-validated">
 
-    <label for="modelo">Modelo</label>
-    <br>
-    <input type="text" id="modelo" placeholder="Introduzca el modelo" required>
-    <br>
+    <div>
+        <label for="modelo" class="form-label">Modelo</label>
+        <input type="text" class="form-control" id="modelo" placeholder="Introduzca el modelo" required>
+    </div>
 
-    <label for="precio">Precio</label>
-    <br>
-    <input type="number" id="precio" placeholder="Introduzca el precio" required>
-    <br>
+    <div>
+        <label for="precio" class="form-label">Precio</label>
+        <input type="number" class="form-control" id="precio" placeholder="Introduzca el precio" required>
+    </div>
 
-    <label for="km">Kilómetros</label>
-    <br>
-    <input type="number" id="km" placeholder="Introduzca los kilómetros" required>
-    <br>
+    <div>
+        <label for="km" class="form-label">Kilómetros</label>
+        <input type="number" class="form-control" id="km" placeholder="Introduzca los kilómetros" required>
+    </div>
 
-    <label for="descripcion">Descripción</label>
-    <br>
-    <input id="descripcion" placeholder="Introduzca una descripción" required></input>
-    <br>
+    <div>
+        <label for="descripcion" class="form-label">Descripción</label>
+        <input type="text" class="form-control" id="descripcion" placeholder="Introduzca una descripción" required></input>
+    </div>
 
-    <label for="categoria">Categoría</label>
-    <br>
-    <input type="text" id="categoria" placeholder="Introduzca la categoría" required>
-    <br>
+    <div>
+        <label for="categoria" class="form-label">Elije la categoría de tu coche:</label>
+        <select class="form-select" id="categoria">
+            <option>Nuevo</option>
+            <option>km 0</option>
+            <option>Segunda mano</option>
+        </select>
+    </div>
 
-    <label for="imagen">Imagen (URL)</label>
-    <br>
-    <input type="url" id="imagen" placeholder="Introduzca la URL de la imagen">
-    <br>
+    <div>
+        <label for="imagen" class="form-label">Imagen (URL)</label>
+        <input type="url" class="form-control" id="imagen" placeholder="Introduzca la URL de la imagen">
+    </div>
 
-    <a class="boton" type="button" href="mis_coches.html">Cancelar</a>
+    <a class="boton_link btn btn-primary" href="mis_coches.html">Cancelar</a>
 
     <button class="boton" type="button" onclick="agregar_coches(modelo.value, precio.value, km.value, descripcion.value, categoria.value, imagen.value)">Agregar coche</button>
         
